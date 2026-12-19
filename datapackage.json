@@ -188,7 +188,21 @@
           "color": {
             "field": "area_name",
             "type": "nominal",
-            "title": null
+            "title": null,
+            "scale": {
+              "domain": [
+                "London",
+                "England",
+                "Wales",
+                "North East"
+              ],
+              "range": [
+                "#b91c1c",
+                "#111827",
+                "#2563eb",
+                "#9ca3af"
+              ]
+            }
           },
           "tooltip": [
             {
