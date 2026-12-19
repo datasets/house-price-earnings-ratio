@@ -1,4 +1,4 @@
-How many years of typical earnings a typical home costs in every local authority, region and country of England and Wales, every year since 2002. In England the ratio was 7.6 in 2025, down from a peak of 9.1 in 2021; from 3.9 in Hyndburn to 21.9 in Kensington and Chelsea. From the Office for National Statistics, updated annually.
+A typical home in England cost 7.6 years of typical earnings in 2025, down from a peak of 9.1 in 2021; the ratio runs from 3.9 in Hyndburn to 21.9 in Kensington and Chelsea. House prices as a multiple of earnings in every local authority, region and country of England and Wales, every year since 2002. From the Office for National Statistics, updated annually.
 
 ## What stands out
 
