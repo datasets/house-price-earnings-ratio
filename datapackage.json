@@ -1,0 +1,227 @@
+{
+  "name": "house-price-earnings-ratio",
+  "title": "House prices to earnings in England and Wales",
+  "description": "How many years of typical earnings a typical home costs in every local authority, region and country of England and Wales, every year since 2002. In England the ratio was 7.6 in 2025, down from a peak of 9.1 in 2021; from 3.9 in Hyndburn to 21.9 in Kensington and Chelsea.",
+  "keywords": [
+    "house price to earnings ratio",
+    "housing affordability",
+    "england house prices",
+    "local authority house prices",
+    "ons affordability",
+    "median house price"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. Source: Office for National Statistics.",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ONS, House price to residence-based earnings ratio (current edition)",
+      "path": "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/ratioofhousepricetoresidencebasedearningslowerquartileandmedian"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "resources": {
+        "ratios": {
+          "minRows": 7500,
+          "key": [
+            "area_code",
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/house-price-earnings-ratio.csv",
+      "name": "ratios",
+      "title": "House prices, earnings and their ratio by area and year, England and Wales, 2002 onwards",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "area_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (house prices for the year ending September; earnings for the April survey that year)."
+          },
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "ONS area code (GSS)."
+          },
+          {
+            "name": "area_name",
+            "type": "string",
+            "description": "Area name."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "description": "England and Wales, country, region or local authority (district).",
+            "constraints": {
+              "enum": [
+                "England and Wales",
+                "country",
+                "region",
+                "local authority"
+              ]
+            }
+          },
+          {
+            "name": "region_code",
+            "type": "string",
+            "description": "Region (or Wales) code for local authorities."
+          },
+          {
+            "name": "region_name",
+            "type": "string",
+            "description": "Region (or Wales) name for local authorities."
+          },
+          {
+            "name": "median_price",
+            "type": "number",
+            "description": "Median house price, pounds.",
+            "unit": "GBP"
+          },
+          {
+            "name": "median_earnings",
+            "type": "number",
+            "description": "Median gross annual earnings of full-time employees living in the area, pounds.",
+            "unit": "GBP"
+          },
+          {
+            "name": "median_ratio",
+            "type": "number",
+            "description": "Median house price divided by median earnings."
+          },
+          {
+            "name": "lq_price",
+            "type": "number",
+            "description": "Lower-quartile house price, pounds.",
+            "unit": "GBP"
+          },
+          {
+            "name": "lq_earnings",
+            "type": "number",
+            "description": "Lower-quartile gross annual earnings of full-time employees living in the area, pounds.",
+            "unit": "GBP"
+          },
+          {
+            "name": "lq_ratio",
+            "type": "number",
+            "description": "Lower-quartile house price divided by lower-quartile earnings."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "trend",
+      "title": "A typical home in England costs 7.6 years of typical earnings, down from 9.1 in 2021 but up from 5.1 in 2002",
+      "description": "Median house price divided by median gross annual earnings of full-time employees living in the area, 2002-2025, for England, London, Wales and the North East (ONS).",
+      "resources": [
+        "ratios"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": {
+              "field": "area_code",
+              "oneOf": [
+                "E92000001",
+                "E12000007",
+                "W92000004",
+                "E12000001"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.median_ratio)",
+            "as": "r"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "point": {
+            "size": 12
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "datum.label % 4 === 2 ? datum.label : ''"
+            }
+          },
+          "y": {
+            "field": "r",
+            "type": "quantitative",
+            "title": "House price as a multiple of earnings"
+          },
+          "color": {
+            "field": "area_name",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "London",
+              "England",
+              "Wales",
+              "North East"
+            ],
+            "scale": {
+              "range": [
+                "#b91c1c",
+                "#111827",
+                "#2563eb",
+                "#9ca3af"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "area_name",
+              "title": "Area"
+            },
+            {
+              "field": "y",
+              "title": "Year"
+            },
+            {
+              "field": "r",
+              "title": "Ratio",
+              "format": ".2f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
